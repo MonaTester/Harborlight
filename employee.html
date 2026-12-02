@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Harborlight Hotel staff reservation and room management portal.">
+  <title>Harborlight Hotel | Employee Portal</title>
+  <link rel="stylesheet" href="employee.css">
+  <script type="module" src="employee.js"></script>
+</head>
+<body>
+  <header class="portal-header">
+    <a class="brand" href="index.html"><span class="brand-mark">H</span><span>HARBORLIGHT <small>HOTEL</small></span></a>
+    <a href="index.html">← Guest website</a>
+  </header>
+  <main class="portal-main">
+    <section id="auth-panel" class="panel auth-panel">
+      <p class="eyebrow">STAFF ACCESS</p>
+      <h1>Employee portal</h1>
+      <p class="muted">Sign in to manage rooms and reservation requests.</p>
+      <form id="auth-form">
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="6"></label>
+        <div class="auth-actions">
+          <button class="button button-primary" name="action" value="signin" type="submit">Sign in</button>
+          <button class="button button-secondary" name="action" value="signup" type="submit">Request staff account</button>
+        </div>
+      </form>
+      <p id="auth-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="pending-panel" class="panel" hidden>
+      <p class="eyebrow">ACCOUNT REVIEW</p>
+      <h1>Approval pending</h1>
+      <p>Your staff account has been created. An administrator must approve it before you can access the portal.</p>
+      <button id="pending-signout" class="button button-secondary" type="button">Sign out</button>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">HARBORLIGHT OPERATIONS</p><h1>Staff dashboard</h1><p id="welcome" class="muted"></p></div>
+        <button id="signout" class="button button-secondary" type="button">Sign out</button>
+      </div>
+      <p id="dashboard-message" class="status-message" role="status" aria-live="polite"></p>
+
+      <section class="panel" aria-labelledby="rooms-heading">
+        <div class="panel-heading"><div><p class="eyebrow">ROOM INVENTORY</p><h2 id="rooms-heading">Manage rooms</h2></div></div>
+        <form id="room-form" class="room-form">
+          <input name="id" type="hidden">
+          <label>Room name<input name="name" required maxlength="100"></label>
+          <label>Bed information<input name="bedInfo" required maxlength="100"></label>
+          <label>Capacity<input name="capacity" type="number" min="1" max="30" required></label>
+          <label>Nightly rate<input name="nightlyRate" type="number" min="0" step="0.01" required></label>
+          <label>Style<input name="style" maxlength="60"></label>
+          <label>Description<input name="description" maxlength="300"></label>
+          <label class="checkbox-label"><input name="active" type="checkbox" checked> Available to guests</label>
+          <div class="form-actions"><button class="button button-primary" type="submit">Save room</button><button id="cancel-room-edit" class="button button-secondary" type="button" hidden>Cancel edit</button></div>
+        </form>
+        <div id="room-admin-list" class="record-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="reservations-heading">
+        <div class="panel-heading"><div><p class="eyebrow">GUEST REQUESTS</p><h2 id="reservations-heading">Reservations</h2></div></div>
+        <div id="reservation-admin-list" class="record-list"></div>
+      </section>
+
+      <section id="admin-panel" class="panel" aria-labelledby="staff-heading" hidden>
+        <div class="panel-heading"><div><p class="eyebrow">ADMINISTRATION</p><h2 id="staff-heading">Staff accounts</h2></div></div>
+        <div id="staff-list" class="record-list"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="portal-footer"><span>HARBORLIGHT HOTEL</span><span>Staff portal</span></footer>
+</body>
+</html>
